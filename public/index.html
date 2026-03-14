@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPath - Digital Solution for Balanced Living</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@0.244.0/lib/lucide.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth / Profile Setup Screen -->
+        <section id="auth-screen" class="screen">
+            <div class="glass-card main-card">
+                <h1>NutriPath</h1>
+                <p class="subtitle">Your journey to balanced living starts here.</p>
+                
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active">Login</button>
+                    <button id="tab-signup" class="auth-tab">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username">Username</label>
+                        <input type="text" id="login-username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    <div id="login-error" class="error-text hidden"></div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="hidden">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" placeholder="Choose a username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="Choose a password" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="Age" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" step="0.1" placeholder="Weight" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity">
+                            <option value="Sedentary">Sedentary</option>
+                            <option value="Moderate" selected>Moderate</option>
+                            <option value="Active">Active</option>
+                            <option value="Very Active">Very Active</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goals">Medical Goals</label>
+                        <textarea id="goals" placeholder="e.g., Weight loss, Muscle gain, Maintenance"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondary" style="width: 100%;">Create Account & Start</button>
+                    <div id="signup-error" class="error-text hidden"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Screen -->
+        <section id="dashboard-screen" class="screen hidden">
+            <nav class="navbar">
+                <div class="logo">NutriPath</div>
+                <div class="user-info">
+                    <span id="display-name">User</span>
+                    <button id="logout-btn" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem; height: auto;">Logout</button>
+                </div>
+            </nav>
+
+            <main class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <h3>Calories</h3>
+                        <div class="stat-value"><span id="total-calories">0</span> <small>kcal</small></div>
+                        <div class="stat-progress"><div id="cal-progress" class="progress-bar"></div></div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>Protein</h3>
+                        <div class="stat-value"><span id="total-protein">0</span> <small>g</small></div>
+                        <div class="stat-progress"><div id="protein-progress" class="progress-bar protein"></div></div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>Carbs</h3>
+                        <div class="stat-value"><span id="total-carbs">0</span> <small>g</small></div>
+                        <div class="stat-progress"><div id="carbs-progress" class="progress-bar carbs"></div></div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <h3>Fats</h3>
+                        <div class="stat-value"><span id="total-fats">0</span> <small>g</small></div>
+                        <div class="stat-progress"><div id="fats-progress" class="progress-bar fats"></div></div>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <div class="glass-card log-meal-section">
+                        <h2>Log a Meal</h2>
+                        <div class="search-box">
+                            <input type="text" id="food-search" placeholder="Search for food (e.g., Chips, Apple)...">
+                            <ul id="search-results" class="search-results hidden"></ul>
+                        </div>
+                        <div id="selected-items" class="selected-items">
+                            <!-- Items being added go here -->
+                        </div>
+                        <div id="live-total" class="live-total hidden">
+                            <!-- Live nutrient calculation -->
+                        </div>
+                        <div class="meal-details">
+                            <div class="form-group">
+                                <label for="log-date">Date</label>
+                                <input type="date" id="log-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="meal-type">Meal Type</label>
+                                <select id="meal-type">
+                                    <option value="Breakfast">Breakfast</option>
+                                    <option value="Lunch">Lunch</option>
+                                    <option value="Dinner">Dinner</option>
+                                    <option value="Snack">Snack</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button id="save-meal-btn" class="btn btn-secondary">Log Meal</button>
+                    </div>
+
+                    <div class="glass-card recommendation-section">
+                        <h2>Smart Swaps</h2>
+                        <div id="swap-container" class="swap-container">
+                            <p class="empty-msg">No recommendations yet. Log a meal to see improvements!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card history-section">
+                    <div class="section-header">
+                        <h2>Daily Logs</h2>
+                        <div class="view-toggle">
+                            <button id="view-today" class="btn-toggle active">Today</button>
+                            <button id="view-all" class="btn-toggle">All History</button>
+                        </div>
+                    </div>
+                    <div id="logs-list" class="logs-list">
+                        <!-- Daily logs appear here -->
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
